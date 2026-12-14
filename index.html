@@ -171,7 +171,156 @@ input::placeholder{color:#76847a;font-weight:400}
 @media(max-width:950px){.top-inner{gap:16px}.cloud-controls{gap:6px}.cloud-controls .save-status{font-size:.76rem}}
 @media(max-width:740px){.top-inner{gap:0}.cloud-controls{order:1}}
 @media(max-width:420px){.cloud-controls{gap:3px}.cloud-controls .tiny-btn{padding:0 6px}.cloud-controls .save-status{max-width:82px;white-space:normal}}
-</style>
+.top-inner{gap:clamp(18px,3.4vw,48px)}
+nav{gap:clamp(10px,1.65vw,24px)}
+#view-desc:empty,#extra-tools:empty{display:none}
+#extra-tools{display:flex;gap:9px}
+.head-actions{gap:9px}
+#demo{white-space:nowrap}
+.pagehead h1{font-size:clamp(1.55rem,2.4vw,2.1rem)}
+.pagehead p{font-size:.9rem}
+.card-amount,.annual-totals b,.gauge strong{font-variant-numeric:tabular-nums}
+button,.row-item{overflow-wrap:anywhere}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 20px}
+.gauge,.summ-link,.payment,.setting,.fixed-total,.annual-totals>div{padding:17px 21px}
+.gauge,.summ-link,.payment,.setting{display:flex;align-items:center;width:100%;font-size:.92rem;gap:10px;text-align:left}
+.gauge,.payment{flex-direction:column;align-items:stretch}
+.gauge:hover,.payment:hover,.summ-link:hover,.setting:hover{background:#f7faf6}
+.gauge-head,.payment>span,.fixed-total,.pick-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gauge small,.payment small,.setting small,.annual-totals small,.reserve{font-size:.84rem;color:var(--muted);line-height:1.5}
+.gauge-head strong:not(.neg){color:var(--green)}
+.meter{height:8px;border-radius:6px;background:#e9eee8;overflow:hidden}
+.meter i{background:#428368;height:100%;display:block;border-radius:6px}
+.meter.gold i{background:#cc914a}
+.meter.over i{background:#b85239}
+.gauges>*+*{border-left:1px solid var(--line)}
+.reserve{border-top:1px solid var(--line);padding-top:8px}
+.reserve b{color:var(--ink)}
+.summ-link{color:var(--green);justify-content:center;font-weight:650}
+.side .summ-link,.side .payment{border-top:1px solid var(--line)}
+.summ-link>.ic:last-child{margin-left:auto}
+.section-title{display:flex;align-items:center;gap:9px;font-size:1.06rem;font-weight:700;padding:18px 22px 9px;border-top:1px solid var(--line)}
+.inset{margin:8px 20px 22px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.inset>*+*,.rule-row{border-top:1px solid var(--line)}
+.setting>span{flex:1;font-weight:650;min-width:0}
+.setting small{display:block;font-weight:400;margin-top:5px}
+.fixed-total{background:var(--mint);color:var(--green);margin:0 18px 18px;border-radius:11px;padding:14px;font-size:.92rem}
+.rule-row{padding:16px 20px}
+.finance{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.payment b,.rule-row b{font-size:1.08rem;color:var(--green)}
+.payday{background:#e4eee8;color:#214e42}
+.annual-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);background:linear-gradient(115deg,#f1f7f0,#fcfcf9)}
+.annual-totals>div+div{border-left:1px solid var(--line)}
+.annual-totals b{display:block;font-size:clamp(1rem,2.3vw,1.85rem);margin-top:4px;overflow-wrap:anywhere}
+.year-panel .legend{margin:24px 22px 0;font-size:.9rem}
+.year-panel .legend small{font-size:.82rem;margin-left:auto}
+.year-panel h2{padding:0 10px}
+.plot{display:flex;position:relative;height:244px;margin:30px 24px 54px 80px;isolation:isolate}
+.plot .tick,.baseline{position:absolute;left:0;right:0;border-top:1px dashed #dde5de;pointer-events:none}
+.baseline{border-top:1px solid #a3b5a9}
+.tick em{font:normal .8rem/1 "Inter",sans-serif;position:absolute;right:calc(100% + 9px);white-space:nowrap;transform:translateY(-50%);color:var(--muted)}
+.plot button{position:relative;flex:1;min-width:0;padding:0;font-size:.85rem}
+.plot button:hover,.plot button:focus-visible{background:#315e4010}
+.plot button span{position:absolute;top:calc(100% + 9px);left:50%;white-space:nowrap;transform:translateX(-50%)}
+.bar{position:absolute;display:block;width:min(30%,24px);border-radius:4px 4px 0 0}
+.bar.in{right:52%;background:#4c8d76}
+.bar.out{left:52%;background:#c87d56}
+.plot .bar:only-of-type{left:50%;transform:translateX(-50%);width:min(56%,45px)}
+.plot .bar.out:only-of-type{border-radius:0 0 4px 4px}
+.table-scroll{overflow:auto}
+.annual-table{width:100%;border-collapse:collapse;font-size:.93rem;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.annual-table th,.annual-table td{padding:10px 22px;border-top:1px solid var(--line)}
+.annual-table th:first-child{text-align:left}
+.annual-table tbody th{padding-block:0}
+.annual-table button{font-weight:bold;text-decoration:underline;text-underline-offset:3px;padding:12px 3px}
+.annual-table tr.chosen{background:#f1f6eb}
+.annual-table thead{background:#f4f6f1}
+.annual-table td:last-child{font-weight:700}
+dialog:has(#picker){width:min(570px,calc(100% - 24px))}
+#picker{margin-bottom:14px}
+.pick-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
+.pick-grid small{text-align:center;color:var(--muted);padding:4px}
+.pick-grid button{border-radius:8px;min-height:36px;background:#f4f7f2;font-size:.91rem}
+.pick-grid button:hover{background:#e3ebe3}
+.pick-grid button[aria-pressed=true]{background:var(--green);color:#fff;font-weight:700}
+.pick-head{font-size:.9rem}
+.scanner{display:grid;gap:9px;background:#f4f7f3;border-radius:12px;padding:14px}
+.scanner details{font-size:.86rem;color:var(--green)}
+.scanner summary{cursor:pointer}
+.scanner textarea{font:inherit;width:100%;margin-block:8px;resize:vertical;border:1px solid #b9c8bd;border-radius:8px;padding:8px;line-height:1.5}
+#receipt-preview{width:100%;height:auto;max-height:220px;object-fit:contain;background:#e3e8df;border-radius:7px}
+#scan-options{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#scan-options:empty{display:none}
+#account-content strong{overflow-wrap:anywhere}
+#plan-warning:not([hidden]){margin:0 0 18px;padding:12px 16px;background:#fff4d6;color:#624811;border-radius:10px;font-size:.88rem}
+@media(max-width:1120px){
+ .top-inner{gap:15px}
+ nav{gap:10px}
+ nav button{gap:4px}
+ .head-actions .btn{padding-inline:11px}
+ #view-desc{max-width:38vw}
+}
+@media(max-width:1020px){
+ .top-inner{flex-wrap:wrap;gap:0;min-height:0}
+ .brand{padding:14px 0}
+ nav{order:2;width:100%;justify-content:space-between}
+ nav button{padding:11px 4px}
+ .pagehead{flex-wrap:wrap}
+ #view-desc{max-width:none}
+ .head-actions{flex-wrap:wrap;justify-content:flex-start}
+}
+@media(max-width:780px){
+ .finance{grid-template-columns:1fr}
+ .gauges{grid-template-columns:1fr}
+ .gauges>*+*{border-left:0;border-top:1px solid var(--line)}
+ .gauge,.summ-link,.setting,.payment{padding:14px}
+ #extra-tools{gap:6px}
+ .head-actions{gap:6px}
+ .head-actions .btn{font-size:.84rem;gap:5px}
+}
+@media(max-width:620px){
+ .brand{font-size:1.2rem}
+ .cloud-controls .save-status{max-width:90px;white-space:normal;font-size:.74rem;text-align:right}
+ nav{gap:2px}
+ nav button{flex-direction:column;gap:4px;font-size:clamp(.75rem,2.8vw,.85rem);padding:8px 1px 12px}
+ nav .ic{width:20px;height:20px}
+ .pagehead{position:relative;display:block}
+ .pagehead p{margin:2px 0 0;font-size:.84rem}
+ .head-actions{margin-top:12px;flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
+ .head-actions .btn{min-height:43px;padding:8px;flex:1}
+ #extra-tools{display:contents}
+ #demo{position:absolute;right:0;top:0;padding-right:0}
+ .gauge-head small{font-size:.78rem}
+ .gauges{margin-bottom:12px}
+ .annual-totals>div{padding:13px 8px}
+ .annual-totals b{font-size:clamp(.85rem,3.8vw,1.3rem);letter-spacing:-.04em}
+ .year-panel .legend{margin:16px;gap:8px}
+ .year-panel .legend small{margin-left:0;width:100%}
+ .year-panel .panel-head{flex-wrap:wrap;gap:10px}
+ .plot{margin:25px 8px 42px 51px;height:190px}
+ .plot button span{font-size:.75rem}
+ .tick em{font-size:.72rem;right:calc(100% + 4px)}
+ .annual-table{font-size:.83rem}
+ .annual-table th,.annual-table td{padding-inline:8px}
+ .inset{margin-inline:14px}
+ .balance .card-note{position:static}
+ .balance{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+ .balance .card-label{width:100%}
+}
+@media(max-width:420px){
+ .head-actions .btn .ic{display:none}
+ .head-actions .btn{padding-inline:4px;font-size:.81rem}
+ .top-inner .brand{gap:6px}
+ .cloud-controls .tiny-btn{padding-inline:5px;font-size:.76rem}
+ .plot button span{font-size:.68rem;letter-spacing:-.06em}
+}
+@media(max-width:360px){
+ .cloud-controls .save-status{max-width:58px}
+ .brandmark{display:none}
+ nav button{font-size:.69rem}
+}
+
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -181,15 +330,18 @@ input::placeholder{color:#76847a;font-weight:400}
         <button type="button" data-view="calendar"><span data-icon="calendar"></span>カレンダー</button>
         <button type="button" data-view="records"><span data-icon="list"></span>収支明細</button>
         <button type="button" data-view="presets"><span data-icon="clock"></span>勤務パターン</button>
+        <button type="button" data-view="annual"><span data-icon="chart"></span>年間収支</button>
+        <button type="button" data-view="finance"><span data-icon="settings"></span>家計設定</button>
       </nav>
       <div class="cloud-controls"><span id="save-status" class="save-status" role="status">この端末に保存</span><button id="account-button" class="tiny-btn" type="button">ログイン・同期</button></div>
     </div>
   </header>
   <main class="wrap">
     <div id="storage-warning" role="status" hidden></div>
+    <div id="plan-warning" hidden role="status">予算・固定費・貯金・給与設定の同期には、管理者による update.sql の実行が必要です。</div>
     <section class="pagehead">
       <div><h1 id="view-title">収支カレンダー</h1><p id="view-desc">シフトと日々のお金の動きを、ひとつのカレンダーに。</p></div>
-      <div class="head-actions"><button id="demo" class="quiet">記入例を見る</button><button id="primary" class="btn primary"></button></div>
+      <div class="head-actions"><button id="demo" class="quiet">記入例を見る</button><div id="extra-tools"></div><button id="primary" class="btn primary"></button></div>
     </section>
     <div id="demo-notice" hidden>記入例を表示しています。<button type="button" data-action="exit-demo">自分の帳簿に戻る</button></div>
     <div id="view-content"></div>
@@ -217,7 +369,7 @@ const kindLabel = {shift:"勤務", income:"収入", expense:"支出"};
 const categories = ["食費", "交通費", "娯楽費", "交際費", "日用品", "その他"];
 const palette = ["#477d66", "#c88452", "#7c91ac", "#ccaa59", "#9c87a6", "#8a9681", "#b57176", "#4d9192"];
 const dayNames = ["日", "月", "火", "水", "木", "金", "土"];
-const fresh = () => ({records:[], presets:Array(10).fill(null)});
+const fresh = () => ({records:[], presets:Array(10).fill(null), plans:{}});
 const iconPaths = {
  calendar:'<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M4 10h16m-12 4h2m4 0h2"/>',
  list:'<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8m-8 4h5"/>',
@@ -288,11 +440,241 @@ function monthSummary(rows) {
  result.balance=result.income-result.expenses;
  return result;
 }
+const validPeriod = s => typeof s === "string" && /^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(s);
+const moneyOK = (n,min=1) => Number.isSafeInteger(n) && n>=min && n<=999999999;
+const dayOK = n => Number.isInteger(n) && n>=1 && n<=31;
+function validPlan(key,value) {
+ const fixed = /^fixed:[0-9a-f]{32}$/.test(key);
+ const limit = key.startsWith("budget:") && validPeriod(key.slice(7));
+ if(!fixed && !limit && key!=="pay" && key!=="goal")return false;
+ if(value===null)return true;
+ if(!value || typeof value!=="object" || Array.isArray(value))return false;
+ if(limit)return moneyOK(value.limit);
+ if(key==="pay")return dayOK(value.cutoff) && dayOK(value.payday) &&
+   [0,1,2].includes(value.delay) && (value.delay!==0 || value.payday>=value.cutoff) && typeof value.byPay==="boolean";
+ if(key==="goal")return textOK(value.name,40) && moneyOK(value.target) && moneyOK(value.saved,0) && moneyOK(value.reserve,0);
+ return textOK(value.name,40) && moneyOK(value.amount) && textOK(value.category,30) &&
+  dayOK(value.day) && validPeriod(value.start) && (!value.end || (validPeriod(value.end) && value.start<=value.end)) &&
+  value.overrides && !Array.isArray(value.overrides) && typeof value.overrides==="object" &&
+  Object.entries(value.overrides).every(([m,a])=>validPeriod(m) && moneyOK(a,0));
+}
+function plans(){return currentBook().plans||{};}
+function fixedPlans(){return Object.entries(plans()).filter(([key])=>key.startsWith("fixed:"));}
+function lastDay(m){return new Date(Number(m.slice(0,4)),Number(m.slice(5)),0).getDate();}
+function dated(m,day){return m+"-"+String(Math.min(day,lastDay(m))).padStart(2,"0");}
+function monthLabel(m){return `${m.slice(0,4)}年${Number(m.slice(5))}月`;}
+function fixedRows(m) {
+ const result=[];
+ for(const [key,rule] of fixedPlans()){
+  if(rule.start>m || (rule.end && rule.end<m))continue;
+  const amount=rule.overrides[m]??rule.amount;
+  if(amount>0)result.push({type:"expense",id:key+"@"+m,rule:key,note:rule.name,category:rule.category,amount,date:dated(m,rule.day)});
+ }
+ return result;
+}
+function payPeriod(m,pay) {
+ const cutMonth=shiftMonth(m,-pay.delay);
+ const from=parseDate(dated(shiftMonth(cutMonth,-1),pay.cutoff));
+ from.setDate(from.getDate()+1);
+ return {start:dateKey(from),end:dated(cutMonth,pay.cutoff),date:dated(m,pay.payday)};
+}
+function payInfo(m,pay=plans().pay) {
+ if(!pay)return null;
+ const period=payPeriod(m,pay);
+ const shifts=currentBook().records.filter(r=>r.type==="shift" && r.date>=period.start && r.date<=period.end);
+ return {...period,shifts,amount:shifts.reduce((sum,row)=>sum+amount(row),0)};
+}
+function accountingMonth(row,pay=plans().pay){
+ const workMonth=row.date.slice(0,7);
+ if(!pay)return workMonth;
+ return shiftMonth(workMonth,pay.delay+(row.date>dated(workMonth,pay.cutoff)?1:0));
+}
+function rowsFor(m) {
+ const rows=currentBook().records.filter(r=>r.date.startsWith(m+"-"));
+ rows.push(...fixedRows(m));
+ if(plans().pay?.byPay){
+  const p=payInfo(m);
+  if(p.amount>0)rows.push({type:"pay",id:"pay@"+m,date:p.date,amount:p.amount,note:"振込予定"});
+ }
+ return rows;
+}
+function totalsFor(rows){
+ const summary=monthSummary(rows.filter(r=>r.type!=="pay"));
+ if(plans().pay?.byPay){
+  summary.earned=summary.wages;
+  summary.wages=rows.find(r=>r.type==="pay")?.amount||0;
+  summary.income=summary.wages+summary.extra;
+  summary.balance=summary.income-summary.expenses;
+ }
+ return summary;
+}
+function progressBar(n,d,className=""){
+ const progress=Math.max(0,Math.min(100,n/d*100));
+ return `<div class="meter ${className}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress)}" aria-label="達成率"><i style="width:${progress}%"></i></div>`;
+}
+function budgetBlock(s){
+ const b=plans()["budget:"+month];
+ if(!b)return `<button class="summ-link" data-plan="budget:${month}">${icon("budget")} 月間予算を設定 ${icon("next")}</button>`;
+ const left=b.limit-s.expenses;
+ const days=month<today.slice(0,7)?0:lastDay(month)-(month===today.slice(0,7)?Number(today.slice(-2))-1:0);
+ const dayText=days>0 && left>=0 ? `残り${days}日・1日 ${yen(Math.floor(left/days))} まで` : `支出 ${yen(s.expenses)}`;
+ return `<button class="gauge" data-plan="budget:${month}">
+ <span class="gauge-head"><b>月間予算</b><strong class="${left<0?"neg":""}">${left<0?"超過 ":"残り "}${yen(Math.abs(left))}</strong></span>
+ ${progressBar(s.expenses,b.limit,left<0?"over":"")}
+ <span class="gauge-head"><small>上限 ${yen(b.limit)}</small><small>${dayText}</small></span></button>`;
+}
+function goalBlock(s){
+ const g=plans().goal;
+ if(!g)return `<button class="summ-link" data-plan="goal">${icon("goal")} 貯金目標を設定 ${icon("next")}</button>`;
+ const pct=Math.floor(g.saved/g.target*100);
+ return `<button class="gauge" data-plan="goal"><span class="gauge-head"><b>${esc(g.name)}</b><strong>${pct>=100?"目標達成":pct+"%"}</strong></span>
+ ${progressBar(g.saved,g.target,"gold")}
+ <span class="gauge-head"><small>${yen(g.saved)} / ${yen(g.target)}</small><small>あと ${yen(Math.max(0,g.target-g.saved))}</small></span>
+ ${g.reserve?`<span class="reserve">毎月 ${yen(g.reserve)} を取り分けた後の収支　<b>${yen(s.balance-g.reserve)}</b></span>`:""}</button>`;
+}
+function gauges(s){
+ if(!plans().goal && !plans()["budget:"+month])return "";
+ return `<section class="gauges panel">${budgetBlock(s)}${goalBlock(s)}</section>`;
+}
+function payBlock(){
+ const p=payInfo(month);
+ if(!p)return `<button class="summ-link" data-plan="pay">${icon("calendar")} 締め日・給料日を設定${icon("next")}</button>`;
+ return `<button class="payment" data-pay="${month}"><span>${Number(p.date.slice(-2))}日 振込予定 <b>${yen(p.amount)}</b></span><small>${p.start.slice(5).replace("-","/")} 〜 ${p.end.slice(5).replace("-","/")} 勤務分　${p.shifts.length}件 ${icon("next")}</small></button>`;
+}
+function showPay(m){
+ const p=payInfo(m);
+ if(!p)return;
+ formState={mode:"pay"};
+ openSheet("給料日の内訳",`<div class="form-preview">${jpDate(p.date)}　<strong>${yen(p.amount)}</strong><br>${p.start} 〜 ${p.end} 勤務分</div>
+ <div class="pay-list">${sortRows(p.shifts).map(r=>rowHTML(r)).join("")||'<p class="empty">この期間の勤務はありません。</p>'}</div>
+ <p class="help">登録した時給と実働時間で計算した、控除前の見込みです。</p>
+ ${demo?"":'<div class="form-actions"><button class="btn outline" data-plan="pay">締め日・給料日を変更</button></div>'}`);
+}
+function financeHTML(s){
+ const p=plans().pay, g=plans().goal;
+ const budget=plans()["budget:"+month];
+ const fixed=fixedPlans().sort((a,b)=>a[1].day-b[1].day);
+ const fixedTotal=fixedRows(month).reduce((sum,x)=>sum+x.amount,0);
+ const day=d=>d===31?"末日":d+"日";
+ return `<div class="main-grid finance">
+ <section class="panel">${monthHeader()}
+ <div class="section-title">${icon("wallet")} 予算と貯金</div>
+ <div class="inset">${budget?budgetBlock(s):`<button class="setting" data-plan="budget:${month}"><span>${monthName()}の支出予算<small>固定費を含めた月の支出上限を決めます。</small></span>${icon("plus")}</button>`}
+ ${g?goalBlock(s):`<button class="setting" data-plan="goal"><span>貯金目標<small>目標金額と現在の貯金額を登録します。</small></span>${icon("plus")}</button>`}
+ </div>
+ <div class="section-title">${icon("calendar")} 給与の計上</div>
+ <div class="inset"><button class="setting" data-plan="pay"><span>締め日・給料日<small>${p?`毎月${day(p.cutoff)}締め・${["当月","翌月","翌々月"][p.delay]}${day(p.payday)}払い ／ ${p.byPay?"給料日":"勤務日"}で集計`:"現在は勤務日で集計しています。"}</small></span>${icon("edit")}</button>
+ ${p?payBlock():""}</div></section>
+ <section class="panel"><div class="panel-head"><h2 class="mini-title">${icon("repeat")} 固定費</h2><button class="tiny-btn" data-plan="fixed">＋ 追加</button></div>
+ <div class="fixed-total">${monthName()} の合計 <b>${yen(fixedTotal)}</b></div>
+ ${fixed.map(([id,r])=>`<button class="setting rule-row" data-plan="${id}"><span>${esc(r.name)}<small>毎月${day(r.day)} ・ ${esc(r.category)}<br>${r.start} 〜 ${r.end||""}${month<r.start?"（開始前）":r.end&&month>r.end?"（終了）":r.overrides[month]===0?"（今月は除外）":""}</small></span><b>${yen(r.amount)}</b>${icon("edit")}</button>`).join("")||`<div class="empty">家賃や通信費を登録すると、<br>毎月の支出に自動で反映されます。</div>`}
+ </section></div>`;
+}
+function dateSelect(label,name,selected){
+ const days=Array.from({length:31},(_,i)=>i+1);
+ return `<label>${label}<select name="${name}">${days.map(day=>`<option value="${day}" ${day===selected?"selected":""}>${day===31?"月末":day+"日"}</option>`).join("")}</select></label>`;
+}
+function monthField(label,key,value,required=true){
+ return inputField(label,key,"month",value,`min="1000-01" max="9999-12" ${required?"required":""} placeholder="2026-12"`);
+}
+function cashField(label,key,value,min=1,full=true){
+ return inputField(label,key,"number",value??"",`required min="${min}" max="999999999" step="1" inputmode="numeric"`,full);
+}
+function openPlan(key,occurrence=""){
+ if(demo)return notify("設定を変更するには自分の帳簿に戻ってください。");
+ if(sync.user && !sync.v2)return notify("同期には追加設定が必要です。update.sql を実行してください。");
+ if(key==="fixed")key="fixed:"+newRecordId();
+ const old=plans()[key],v=old||{};
+ let title,fields;
+ if(occurrence){
+  if(!old)return;
+  title=`${monthLabel(occurrence)}の固定費`;
+  fields=`<p class="full">${esc(v.name)}　通常 ${yen(v.amount)}</p>`+
+   cashField("この月の金額（円）","amount",v.overrides[occurrence]??v.amount,0)+
+   `<p class="full help">0円でこの月だけ除外できます。通常の金額に戻すと個別設定が解除されます。</p>`;
+ }else if(key==="pay"){
+  title="締め日・給料日";
+  fields=dateSelect("締め日","cutoff",v.cutoff??31)+dateSelect("給料日","payday",v.payday??10)+
+  `<label>支払月<select name="delay">${["当月","翌月","翌々月"].map((name,i)=>`<option value="${i}" ${i===(v.delay??1)?"selected":""}>${name}</option>`).join("")}</select></label>
+   <label>収支の集計日<select name="basis"><option value="pay">給料日</option><option value="work" ${v.byPay===false?"selected":""}>勤務日</option></select></label>
+   <p class="help full">給料日で集計すると、締め日までの勤務分を支払月の収入にまとめます。設定は全期間に適用されます。該当日がない月は月末に合わせます。</p>
+   <div id="plan-preview" class="form-preview full" role="status"></div>`;
+ }else if(key==="goal"){
+  title="貯金目標";
+  fields=inputField("目標の名前","name","text",v.name||"貯金",'required maxlength="40" placeholder="例：引っ越し費用"',true)+
+   cashField("目標金額（円）","target",v.target)+cashField("現在の貯金額（円）","saved",v.saved??0)+
+   cashField("毎月取り分ける予定額（円）","reserve",v.reserve??0,0)+
+   `<p class="help full">貯金したら「現在の貯金額」を更新します。毎月の予定額は支出に含めず、取り分けた後の収支を表示します。</p>`;
+ }else if(key.startsWith("budget:")){
+  title=monthLabel(key.slice(7))+"の月間予算";
+  const prior=plans()["budget:"+shiftMonth(key.slice(7),-1)];
+  fields=cashField("支出の上限（円）","limit",v.limit??prior?.limit)+
+   `<p class="help full">この月の固定費とその他の支出を差し引いて、残額と1日あたりの目安を表示します。${prior&&!old?"前月の上限を入力してあります。":""}</p>`;
+ }else{
+  title=old?"固定費を編集":"固定費を登録";
+  fields=inputField("固定費の名前","name","text",v.name,'required maxlength="40" placeholder="例：家賃、スマホ代"',true)+
+   cashField("金額（円）","amount",v.amount)+dateSelect("毎月の支払日","day",v.day??1)+
+   inputField("カテゴリー","category","text",v.category||"固定費",'required maxlength="30" list="fixed-cats"')+
+   `<datalist id="fixed-cats">${[...new Set(["固定費","住居費","通信費","光熱費",...categories,...book.records.map(r=>r.category).filter(Boolean)])].map(c=>`<option value="${esc(c)}"></option>`).join("")}</datalist>`+
+   monthField("開始月","start",v.start??month)+monthField("終了月（任意）","end",v.end??"",false)+
+   `<p class="help full">開始月から終了月まで毎月1件ずつ計上します。月末を超える日はその月の末日になります。${old?"ここでの編集は全期間に反映されます。過去分を残して止めるには終了月を指定してください。":""}</p>`;
+  if(old && month>=v.start && (!v.end||month<=v.end)){
+   fields+=`<button type="button" class="btn outline full" data-occurrence="${key}@${month}">${monthLabel(month)}のみ変更・除外${v.overrides[month]===0?"を解除":""}</button>`;
+  }
+ }
+ formState={mode:"plan",key,occurrence,old,guard:editGuard("plan",key)};
+ openSheet(title,`<form id="plan-form"><div class="field-grid">${fields}</div>
+ <p id="form-error" class="error" role="alert" hidden></p>
+ <div class="form-actions">${old&&!occurrence?'<button class="btn danger" type="button" data-action="remove-plan">削除</button>':""}
+ <button type="button" class="btn outline" data-action="close">キャンセル</button><button class="btn primary" type="submit">保存する</button></div></form>`);
+ if(key==="pay")updatePayPreview();
+}
+function payFields(){
+ const f=new FormData($("#plan-form"));
+ return {cutoff:Number(f.get("cutoff")),payday:Number(f.get("payday")),delay:Number(f.get("delay")),byPay:f.get("basis")==="pay"};
+}
+function updatePayPreview(){
+ const pay=payFields(),p=payInfo(month,pay);
+ $("#plan-preview").textContent=validPlan("pay",pay)?`${p.start} 〜 ${p.end} 勤務分 → ${p.date} に ${yen(p.amount)} の予定`:"当月払いは給料日を締め日以降にしてください。";
+}
+async function savePlan(remove=false){
+ const state=formState;
+ if(state?.mode!=="plan"||sync.busy)return;
+ const {key,occurrence,old}=state;
+ const f=new FormData($("#plan-form"));
+ const val=k=>String(f.get(k)??"").trim(), num=k=>Number(val(k));
+ let v=null;
+ if(remove){
+  if(!confirm(key.startsWith("fixed:")?"この固定費を過去分も含めて削除しますか？":"この設定を削除しますか？"))return;
+ }else if(occurrence){
+  const overrides={...old.overrides};
+  if(num("amount")===old.amount)delete overrides[occurrence];
+  else overrides[occurrence]=num("amount");
+  v={...old,overrides};
+ }else if(key==="pay"){
+  v=payFields();
+  if(v.delay===0 && v.payday<v.cutoff)return showError("当月払いは給料日を締め日以降にしてください。");
+ }else if(key==="goal"){
+  v={name:val("name"),target:num("target"),saved:num("saved"),reserve:num("reserve")};
+ }else if(key.startsWith("budget:")){
+  v={limit:num("limit")};
+ }else{
+  v={name:val("name"),category:val("category"),amount:num("amount"),day:num("day"),start:val("start"),end:val("end"),overrides:old?.overrides||{}};
+  if(v.end && v.end<v.start)return showError("終了月は開始月以降を選んでください。");
+ }
+ if(!validPlan(key,v))return showError("名前・金額・年月を確認してください。");
+ if(!await persistItem(state,"plan",key,v) || state!==formState)return;
+ closeSheet();render();notify(remove?"設定を削除しました":"設定を保存しました");
+}
+
 function readBook() {
  const raw = localStorage.getItem(storeKey);
  if(raw === null) return fresh();
  const data = JSON.parse(raw);
  if(!data || !Array.isArray(data.records) || !Array.isArray(data.presets) || data.presets.length!==10) throw Error("format");
+ data.plans??={};
+ if(!data.plans || typeof data.plans!=="object" || Array.isArray(data.plans) ||
+   !Object.entries(data.plans).every(([key,v])=>v!==null && validPlan(key,v)))throw Error("settings");
  return data;
 }
 function storageWarning(text) {
@@ -304,7 +686,7 @@ try {book=readBook();} catch {loadFailed=true;storageWarning("保存データを
 let month = today.slice(0,7), view = "calendar", filter = "all", demo = false, sample = null;
 let formState = null, focusToken = null, toastTimer;
 const currentBook = () => demo ? sample : book;
-const monthRows = () => currentBook().records.filter(r => r.date.slice(0,7) === month);
+const monthRows = () => rowsFor(month);
 function saveChange(change) {
  if(demo) return false;
  try{
@@ -334,6 +716,14 @@ function sampleBook(baseMonth) {
   data.records.push({id:"e"+i,type:"expense",date:`${baseMonth}-${String(day).padStart(2,"0")}`,category,amount:value,note:""});
  }
  data.records.push({id:"i1",type:"income",date:baseMonth+"-10",amount:3000,note:"臨時収入"});
+ data.plans["budget:"+baseMonth]={limit:30000};
+ data.plans.goal={name:"旅行の貯金",target:100000,saved:64500,reserve:5000};
+ data.plans.pay={cutoff:31,payday:10,delay:1,byPay:false};
+ for(let i=1;i<=11;i++){
+  const prior=shiftMonth(baseMonth,-i);
+  data.records.push({id:"di"+i,type:"income",date:prior+"-10",amount:35000+(i*7950)%28000,note:"収入の例"});
+  data.records.push({id:"de"+i,type:"expense",date:prior+"-15",category:"生活費",amount:13000+(i*5070)%25000,note:"支出の例"});
+ }
  return data;
 }
 
@@ -341,7 +731,7 @@ function sampleBook(baseMonth) {
 
 
 const sync = {
- client:null, user:null, versions:new Map(), epoch:0, readId:0, ready:false,
+ client:null, user:null, v2:false, versions:new Map(), epoch:0, readId:0, ready:false,
  booting:false, busy:false, loading:false, error:"", message:"", importPlan:null
 };
 const cloudId = () => sync.user?.id || null;
@@ -354,6 +744,7 @@ function isConfigured(){
 }
 function textOK(value,max){return typeof value==="string" && value.length>0 && value.length<=max;}
 function validItem(kind,key,value){
+ if(kind==="plan")return validPlan(key,value);
  if(kind==="preset"?!/^[0-9]$/.test(key):kind!=="record"||!/^[0-9a-f]{32}$/.test(key))return false;
  if(value===null)return true;
  if(!value || typeof value!=="object" || Array.isArray(value))return false;
@@ -369,6 +760,11 @@ function validItem(kind,key,value){
  (value.breakMin==null||(Number.isInteger(value.breakMin)&&value.breakMin>=0));
 }
 function applyItem(target,kind,key,value){
+ if(kind==="plan"){
+  if(value===null)delete target.plans[key];
+  else target.plans[key]=value;
+  return;
+ }
  if(kind==="preset"){target.presets[Number(key)]=value;return;}
  const i=target.records.findIndex(x=>x.id===key);
  if(value===null){if(i>=0)target.records.splice(i,1);}
@@ -399,6 +795,7 @@ function collectLocal(){
    if(items.has(id)){duplicate++;return;}
    items.set(id,{kind,key,value});
   };
+  for(const [key,v] of Object.entries(src.plans||{}))add("plan",key,v);
   for(const row of src.records)add("record",row.id,row);
   src.presets.forEach((p,i)=>{if(p!==null)add("preset",String(i),p);});
  }
@@ -429,11 +826,14 @@ async function fetchCloud(){
  const uid=cloudId(), epoch=sync.epoch, call=++sync.readId;
  sync.loading=true;refreshBadge();
  try{
-  const {data,error}=await sync.client.rpc("koyomi_read",{p_owner:uid});
+  let reply=await sync.client.rpc("koyomi_read_v2",{p_owner:uid});
+  const legacy=reply.error?.code==="PGRST202" || reply.error?.code==="42883";
+  if(legacy)reply=await sync.client.rpc("koyomi_read",{p_owner:uid});
+  const {data,error}=reply;
   if(error)throw error;
   if(epoch!==sync.epoch||call!==sync.readId)return false;
   const snap=decodeRows(data);
-  book=snap.book;sync.versions=snap.versions;sync.ready=true;
+  sync.v2=!legacy;book=snap.book;sync.versions=snap.versions;sync.ready=true;
   if(!sync.message.includes("未保存"))sync.message="";
   cloudWarning("");return true;
  }catch{
@@ -453,12 +853,12 @@ function identity(user){
  if($("#account-sheet").open)$("#account-sheet").close();
  $("#dialog-content").replaceChildren();$("#account-content").replaceChildren();
  $("#account-result").textContent="";$("#toast").textContent="";
- formState=null;demo=false;sample=null;book=fresh();cloudWarning("");
+ endScan();formState=null;demo=false;sample=null;book=fresh();cloudWarning("");
  if(user){refreshView();void fetchCloud();}
  else{try{book=readBook();loadFailed=false;}catch{loadFailed=true;storageWarning("端末内の記録を読み込めません。");}refreshView();}
 }
 function setFormBusy(busy){
- const f=$("#entry-form");if(!f)return;
+ const f=$("#plan-form")||$("#entry-form");if(!f)return;
  f.inert=busy;
  const close=$('[data-action="close"]',dialog);if(close)close.disabled=busy;
 }
@@ -470,7 +870,8 @@ async function persistItem(state,kind,key,value){
  sync.busy=true;sync.readId++;sync.loading=false;sync.message="";setFormBusy(true);refreshBadge();
  try{
   const request={p_owner:guard.owner,p_kind:kind,p_key:key,p_expected:guard.expected,p_value:value};
-  const {data,error}=await sync.client.rpc("koyomi_write",request);
+  if(kind==="plan")delete request.p_kind;
+  const {data,error}=await sync.client.rpc(kind==="plan"?"koyomi_plan_write":"koyomi_write",request);
   if(guard.epoch!==sync.epoch)return false;
   if(error)throw error;
   if(data===null){
@@ -509,7 +910,7 @@ function monthHeader(){
 }
 function cards(summary){
  const items=[
-  ["balance","wallet","月の収支",summary.balance,"収入合計 − 支出合計"],
+  ["balance","wallet","月の収支",summary.balance,plans().pay?.byPay?"給料日で集計":"勤務日で集計"],
   ["income","income","収入合計",summary.income,`うち給与見込み ${yen(summary.wages)}`],
   ["expense","expense","支出合計",summary.expenses,`支出の記録 ${monthRows().filter(r=>r.type==="expense").length}件`]
  ];
@@ -522,6 +923,8 @@ function dayCell(date, rows){
  const shifts=rows.filter(r=>r.type==="shift").sort((a,b)=>a.start.localeCompare(b.start));
  const chips=[];
  if(shifts.length) chips.push(["shift",`${shifts[0].start} 勤務${shifts.length>1?" ×"+shifts.length:""}`]);
+ const payment=rows.find(r=>r.type==="pay");
+ if(payment)chips.push(["payday","給 "+yen(payment.amount)]);
  for(const type of ["income","expense"]){
   const group=rows.filter(r=>r.type===type);
   if(group.length) chips.push([type,(type==="income"?"+":"−")+yen(group.reduce((sum,r)=>sum+amount(r),0))]);
@@ -535,7 +938,8 @@ function calendarHTML(){
  const next=parseDate(shiftMonth(month,1)+"-01");next.setDate(0);
  const count=Math.ceil((offset+next.getDate())/7)*7;
  const byDate=new Map();
- for(const row of currentBook().records){
+ const visible=[-1,0,1].flatMap(i=>rowsFor(shiftMonth(month,i)));
+ for(const row of visible){
   if(!byDate.has(row.date)) byDate.set(row.date,[]);
   byDate.get(row.date).push(row);
  }
@@ -561,18 +965,19 @@ function asideHTML(summary){
  <ul class="category-list">${parts.map(x=>`<li><i class="swatch" style="background:${x.color}"></i><span>${esc(x.name)}</span><b>${yen(x.value)}</b></li>`).join("")}</ul></section>
  <section class="panel"><div class="panel-head"><h2 class="mini-title">${icon("clock")}勤務の集計</h2></div>
  <div class="work-stats"><div><small>勤務日数</small><strong>${summary.days.size}日</strong></div><div><small>実働時間</small><strong>${hours(summary.minutes)}</strong></div></div>
- <div class="work-wage"><span>給与見込み</span><b>${yen(summary.wages)}</b></div></section></aside>`;
+ <div class="work-wage"><span>勤務分の給与</span><b>${yen(summary.earned??summary.wages)}</b></div>${payBlock()}</section></aside>`;
 }
 function rowHTML(r, withDate=true){
- const label=r.type==="shift"?r.name:r.type==="expense"?r.category:r.note||"その他収入";
- const detail=r.type==="shift"?`${shiftTime(r)} ・ 実働${hours(netMinutes(r))}`:r.type==="expense"?r.note:"その他収入";
+ const label=r.type==="shift"?r.name:r.type==="pay"?"給与振込予定":r.type==="expense"?r.category:r.note||"その他収入";
+ const workOnly=r.type==="shift" && plans().pay?.byPay;
+ const detail=r.type==="pay"?"締め期間の給与見込み":r.rule?"固定費 ・ "+r.note:workOnly?shiftTime(r)+" ・ "+monthLabel(accountingMonth(r))+"支払分":r.type==="shift"?`${shiftTime(r)} ・ 実働${hours(netMinutes(r))}`:r.type==="expense"?r.note:"その他収入";
  const d=parseDate(r.date), left=`<span>${d.getMonth()+1}/${d.getDate()}<small>${dayNames[d.getDay()]}曜日</small></span>`;
- return `<button class="row-item" type="button" data-entry="${esc(r.id)}">${withDate?left:""}<span><b>${esc(label)}</b><small>${esc(detail||kindLabel[r.type])}</small></span><span class="row-right ${r.type==="expense"?"neg":"pos"}">${r.type==="expense"?"−":"+"}${yen(amount(r))}</span>${icon("next")}</button>`;
+ return `<button class="row-item" type="button" data-entry="${esc(r.id)}">${withDate?left:""}<span><b>${esc(label)}</b><small>${esc(detail||kindLabel[r.type])}</small></span><span class="row-right ${r.type==="expense"?"neg":"pos"}">${r.type==="expense"?"−":workOnly?"勤務分 ":"+"}${yen(amount(r))}</span>${icon("next")}</button>`;
 }
 function recordsHTML(rows){
  const list=sortRows(filter==="all"?rows:rows.filter(r=>r.type===filter));
- return `<section class="panel">${monthHeader()}<div class="records-toolbar"><div class="filters" aria-label="記録を絞り込み">${[["all","すべて"],["shift","勤務"],["income","その他収入"],["expense","支出"]].map(([v,label])=>`<button data-filter="${v}" type="button" aria-pressed="${filter===v}" class="${filter===v?"active":""}">${label}</button>`).join("")}</div></div>
- ${list.length?list.map(r=>rowHTML(r)).join(""):`<div class="empty">${icon("list")}この月の${filter==="all"?"記録":kindLabel[filter]+"の記録"}はまだありません。</div>`}</section>`;
+ return `<section class="panel">${monthHeader()}<div class="records-toolbar"><div class="filters" aria-label="記録を絞り込み">${[["all","すべて"],["shift","勤務"],["income","その他収入"],["expense","支出"],...(plans().pay?.byPay?[["pay","給与振込"]]:[])].map(([v,label])=>`<button data-filter="${v}" type="button" aria-pressed="${filter===v}" class="${filter===v?"active":""}">${label}</button>`).join("")}</div></div>
+ ${list.length?list.map(r=>rowHTML(r)).join(""):`<div class="empty">${icon("list")}この月の${filter==="all"?"記録":filter==="pay"?"給与振込":kindLabel[filter]+"の記録"}はまだありません。</div>`}</section>`;
 }
 function presetsHTML(){
  return `<section class="preset-grid" aria-label="10件の勤務パターン">${currentBook().presets.map((p,i)=>`<button type="button" data-preset="${i}" class="preset-card ${p?"":"empty-slot"}">
@@ -581,18 +986,23 @@ function presetsHTML(){
 }
 function render(){
  refreshBadge();
- const titles={calendar:["収支カレンダー","シフトと日々のお金の動きを、ひとつのカレンダーに。"],records:["収支明細","月ごとの勤務・収入・支出を確認できます。"],presets:["勤務パターン","よく使う時給と勤務時間を10件まで登録できます。"]};
+ const titles={annual:["年間収支","グラフの棒や月を選ぶと、その月の明細が開きます。"],finance:["家計設定","予算は月ごとに、給料日と貯金目標は帳簿全体に設定できます。"],calendar:["収支カレンダー",""],records:["収支明細","月ごとの勤務・収入・支出を確認できます。"],presets:["勤務パターン","よく使う時給と勤務時間を10件まで登録できます。"]};
  $("#view-title").textContent=titles[view][0];$("#view-desc").textContent=titles[view][1];
  for(const button of $$("[data-view]")){
   const active=button.dataset.view===view;button.classList.toggle("active",active);
   active?button.setAttribute("aria-current","page"):button.removeAttribute("aria-current");
  }
- $("#demo-notice").hidden=!demo;$("#demo").hidden=demo;
+ $("#demo-notice").hidden=!demo;$("#demo").hidden=demo||view==="finance";
+ $("#extra-tools").innerHTML=primaryTools();
+ $("#plan-warning").hidden=!sync.user||!sync.ready||sync.v2;
+ if(filter==="pay" && !plans().pay?.byPay)filter="all";
  const primary=$("#primary");
  primary.innerHTML=icon("plus")+(view==="presets"?"パターンを登録":"記録を追加");
- primary.hidden=demo||(view==="presets"&&currentBook().presets.every(Boolean));
- const rows=monthRows(), summary=monthSummary(rows);
- $("#view-content").innerHTML=view==="presets"?presetsHTML():cards(summary)+(view==="records"?recordsHTML(rows):`<div class="main-grid">${calendarHTML()}${asideHTML(summary)}</div>`);
+ primary.hidden=demo||view==="annual"||view==="finance"||(view==="presets"&&currentBook().presets.every(Boolean));
+ if(view==="annual"){$("#view-content").innerHTML=annualHTML();return;}
+ const rows=monthRows(), summary=totalsFor(rows);
+ if(view==="finance"){$("#view-content").innerHTML=financeHTML(summary);return;}
+ $("#view-content").innerHTML=view==="presets"?presetsHTML():cards(summary)+(view==="calendar"?gauges(summary):"")+(view==="records"?recordsHTML(rows):`<div class="main-grid">${calendarHTML()}${asideHTML(summary)}</div>`);
 }
 function notify(message){
  const output=$("#toast");output.textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>output.textContent="",2300);
@@ -610,7 +1020,7 @@ function openSheet(title,body){
 function closeSheet(){if(!sync.busy)dialog.close();}
 function dayDetails(date){
  formState={mode:"day",date};
- const rows=sortRows(currentBook().records.filter(r=>r.date===date));
+ const rows=sortRows(rowsFor(date.slice(0,7)).filter(r=>r.date===date));
  openSheet(jpDate(date),`${rows.length?`<div class="day-list">${rows.map(r=>rowHTML(r,false)).join("")}</div>`:`<p class="empty">${icon("calendar")}この日の記録はまだありません。</p>`}
  ${demo?"":`<div class="day-actions">${Object.entries(kindLabel).map(([k,v])=>`<button class="btn outline" data-new="${k}" data-on="${date}" type="button">${icon("plus")}${v}</button>`).join("")}</div>`}`);
 }
@@ -661,6 +1071,7 @@ function actions(existing){
  return `<p id="draft-status" class="help" role="status"></p><p id="form-error" class="error" role="alert" hidden></p><div class="form-actions">${existing?'<button class="btn danger" type="button" data-action="delete">削除</button>':""}<button type="button" class="btn outline" data-action="cancel">キャンセル</button><button type="submit" class="btn primary">保存する</button></div>`;
 }
 function drawEntry(v){
+ endScan();
  const {type,id}=formState;
  const tab=id?"":`<div class="segment" aria-label="記録の種類">${Object.entries(kindLabel).map(([k,v])=>`<button type="button" data-kind="${k}" class="${k===type?"active":""}" aria-pressed="${k===type}">${v}</button>`).join("")}</div>`;
  let fields=inputField("日付","date","date",v.date,'required min="1000-01-01" max="9999-12-31"',true);
@@ -669,6 +1080,7 @@ function drawEntry(v){
   if(configured) fields+=`<label class="full">勤務パターン<select name="pattern"><option value="">個別に入力</option>${configured}</select></label>`;
   fields+=shiftFields(v,false);
  }else{
+  if(type==="expense"&&!id)fields=receiptFields()+fields;
   fields+=inputField("金額（円）","amount","number",v.amount,'required min="1" max="999999999" step="1" inputmode="numeric" placeholder="例：800"',true);
   if(type==="expense"){
    const all=new Set([...categories,...book.records.filter(r=>r.type==="expense").map(r=>r.category)]);
@@ -697,9 +1109,10 @@ function valuesFromForm(){
 function updatePreview(){
  const output=$("#pay-preview");if(!output)return;
  const v=valuesFromForm(), span=elapsed(v.start,v.end), net=netMinutes(v);
+ if(formState.mode==="batch")$('#entry-form [type="submit"]').disabled=true;
  if(!span || !Number.isFinite(net) || net<=0 || !Number.isInteger(net)){output.textContent="開始・終了時刻と休憩時間を確認してください。";return;}
  const paid=Number(v.rate)>0?` ／ 給与見込み <strong>${yen(Math.round(Number(v.rate)*net/60))}</strong>`:"";
- output.innerHTML=`${v.end<v.start?"翌日終了 ／ ":""}休憩 ${v.breakMin??autoBreak(span)}分 ／ 実働 <strong>${hours(net)}</strong>${paid}<div class="help">勤務開始日に計上し、1勤務ごとに1円単位で四捨五入します。</div>`;
+ output.innerHTML=`${v.end<v.start?"翌日終了 ／ ":""}休憩 ${v.breakMin??autoBreak(span)}分 ／ 実働 <strong>${hours(net)}</strong>${paid}<div class="help">${plans().pay?.byPay?"給料日で":"勤務日で"}集計し、1勤務ごとに四捨五入します。</div>${formState.mode==="batch"?batchStatus(v):""}`;
 }
 function showError(message){
  const err=$("#form-error");err.textContent=message;err.hidden=false;
@@ -713,6 +1126,7 @@ function applyPattern(index){
 }
 async function saveForm(){
  const v=valuesFromForm(), state=formState;
+ if(scanJob || sync.busy)return;
  if(state.type==="shift"){
   const net=netMinutes(v);
   if(!v.name)return showError("勤務名を入力してください。");
@@ -723,6 +1137,7 @@ async function saveForm(){
   v.amount=Number(v.amount);
   if(state.type==="expense"&&(!v.category||v.category==="__custom__"))return showError("カテゴリー名を入力してください。");
  }
+ if(state.mode==="batch")return saveBatch(state,v);
  if(state.mode==="preset"){
   if(!await persistItem(state,"preset",String(state.index),v))return;
  }else{
@@ -765,7 +1180,7 @@ function paintAccount(){
   if(sync.ready&&!sync.importPlan)html+='<button class="btn outline" data-account="preview">端末内の記録を取り込む</button>';
   if(sync.importPlan){
    const plan=sync.importPlan;const n=type=>plan.items.filter(i=>type==="preset"?i.kind==="preset":i.value.type===type).length;
-   html+=`<div class="import-review"><strong>取り込み内容</strong><p>勤務 ${n("shift")}件 ／ 収入 ${n("income")}件 ／ 支出 ${n("expense")}件 ／ 勤務パターン ${n("preset")}件</p>
+   html+=`<div class="import-review"><strong>取り込み内容</strong><p>勤務 ${n("shift")}件 ／ 収入 ${n("income")}件 ／ 支出 ${n("expense")}件 ／ 勤務パターン ${n("preset")}件 ／ 家計設定 ${plan.items.filter(i=>i.kind==="plan").length}件</p>
    ${e("保存先："+(sync.user.email||sync.user.id))}${e("この端末の旧URL（idx.html）の記録も対象です。同じIDや使用済みのパターン枠は飛ばし、既存のクラウド記録を優先します。端末内の元データは残ります。")}
    ${plan.duplicate?e("旧URLと重なる "+plan.duplicate+" 件は、現在のURLのデータを優先しました。"):""}
    ${plan.items.length?'<button class="btn primary" data-account="import">このアカウントに取り込む</button>':e("取り込める記録はありません。入力したブラウザー・URLを確認してください。")}
@@ -802,7 +1217,10 @@ async function accountAction(action){
   }else if(action==="import"&&uid&&sync.importPlan){
    const plan=sync.importPlan;
    const potential=plan.items.length;
-   const {data,error}=await sync.client.rpc("koyomi_import",{p_owner:uid,p_items:plan.items});
+   if(!sync.v2 && plan.items.some(i=>i.kind==="plan")){
+    cloudWarning("設定の取り込みには先に update.sql を実行してください。");return;
+   }
+   const {data,error}=await sync.client.rpc(sync.v2?"koyomi_import_v2":"koyomi_import",{p_owner:uid,p_items:plan.items});
    if(error)throw error;
    if(epoch!==sync.epoch)return;
    if(!Number.isInteger(data)||data<0||data>potential)throw Error("import result");
@@ -878,8 +1296,360 @@ window.addEventListener("offline",()=>{if(sync.user){cloudWarning("オフライ�
 
 
 
+function openBatch(){
+ if(demo || sync.busy)return;
+ openEntry("shift",defaultDate());
+ const state=formState;
+ state.mode="batch";
+ state.selected=new Set();
+ state.month=month;
+ state.ids=new Map();
+ $("#dialog-title").textContent="シフトを一括登録";
+ $(".segment",dialog).remove();
+ const form=$("#entry-form");
+ form.elements.namedItem("date").closest("label").remove();
+ form.insertAdjacentHTML("afterbegin",`<div id="picker"></div>`);
+ const apply=form.elements.namedItem("pattern");
+ if(apply?.options.length>1){
+  apply.selectedIndex=1;
+  applyPattern(apply.value);
+ }
+ drawPicker();
+}
+function drawPicker(){
+ const {month:m,selected}=formState;
+ const pad=parseDate(m+"-01").getDay();
+ const days=Array.from({length:lastDay(m)},(_,i)=>dated(m,i+1));
+ $("#picker").innerHTML=`<div class="pick-head"><b>${monthLabel(m)}</b><div class="month-nav">
+  <button type="button" class="icon-btn" aria-label="前の月" data-pick-month="-1" ${m==="1000-01"?"disabled":""}>${icon("prev")}</button>
+  <button type="button" class="icon-btn" aria-label="次の月" data-pick-month="1" ${m==="9999-12"?"disabled":""}>${icon("next")}</button></div></div>
+  <div class="pick-grid">${dayNames.map(d=>`<small>${d}</small>`).join("")}${"<span></span>".repeat(pad)}
+  ${days.map((d,i)=>`<button type="button" aria-label="${jpDate(d)}" data-pick="${d}" aria-pressed="${selected.has(d)}">${i+1}</button>`).join("")}</div>
+  <div class="pick-head"><span>${selected.size}日選択中</span><button type="button" class="quiet" data-action="clear-picks">選択を解除</button></div>`;
+ updatePreview();
+}
+function batchRows(state,v){
+ const dates=[...state.selected].sort();
+ return dates.map(date=>{
+  if(!state.ids.has(date))state.ids.set(date,newRecordId());
+  return {...v,rate:Number(v.rate),date,id:state.ids.get(date)};
+ });
+}
+function newShifts(rows,target){
+ const times=r=>[r.date,r.start,r.end].join("/");
+ const booked=new Set(target.records.filter(r=>r.type==="shift").map(times));
+ return rows.filter(r=>!booked.has(times(r)));
+}
+function batchStatus(v){
+ const rows=newShifts(batchRows(formState,v),book);
+ const count=rows.length;
+ const skip=formState.selected.size-count;
+ const submit=$('#entry-form [type="submit"]');
+ submit.disabled=!count;
+ submit.textContent=count?`${count}件を登録`:"日付を選択";
+ return `<br><b>${count}日分　${yen(count*amount(v))}</b>${skip?`<br>登録済みの同じ時間帯 ${skip}件を除外します。`:""}`;
+}
+async function saveBatch(state,v){
+ if(sync.busy || state.guard.epoch!==sync.epoch || state.guard.owner!==cloudId())return;
+ const candidates=batchRows(state,v);
+ const rows=newShifts(candidates,book);
+ if(!rows.length)return showError("未登録の勤務日を選んでください。");
+ if(rows.some(row=>!validItem("record",row.id,row)))return showError("選択日または勤務内容を確認してください。");
+ let added=0;
+ if(!sync.user){
+  if(!saveChange(target=>{
+   const pending=newShifts(rows,target);
+   target.records.push(...pending);
+   added=pending.length;
+  }))return;
+ }else{
+  if(!sync.ready)return showError("同期が完了してからやり直してください。");
+  sync.busy=true;sync.readId++;sync.loading=false;setFormBusy(true);refreshBadge();
+  try{
+   const items=rows.map(r=>({kind:"record",key:r.id,value:r}));
+   const {data,error}=await sync.client.rpc(sync.v2?"koyomi_batch":"koyomi_import",{p_owner:state.guard.owner,p_items:items});
+   if(state.guard.epoch!==sync.epoch)return;
+   if(error || !Number.isInteger(data) || data<0 || data>items.length)throw Error("batch");
+   added=data;
+   sync.message="クラウドに保存済み";
+  }catch{
+   if(state.guard.epoch===sync.epoch){
+    sync.message="未保存（要確認）";
+    showError("保存結果を確認できませんでした。再接続してから同じ画面で再度登録してください。");
+   }
+   return;
+  }finally{
+   if(state.guard.epoch===sync.epoch){sync.busy=false;setFormBusy(false);refreshBadge();}
+  }
+  if(!await fetchCloud()){
+   if(formState===state)showError("保存後の再読み込みに失敗しました。閉じて最新の帳簿を取得してください。");
+   return;
+  }
+ }
+ if(formState!==state)return;
+ month=rows[0].date.slice(0,7);
+ closeSheet();render();
+ notify(`勤務 ${added}件を登録`+(added<candidates.length?`・${candidates.length-added}件は登録済み`:""));
+}
+
+
+let chartMode="flow";
+function annualData(year){
+ const months=Array.from({length:12},(_,i)=>{
+  const m=year+"-"+String(i+1).padStart(2,"0");
+  return {m,...totalsFor(rowsFor(m))};
+ });
+ const sum=field=>months.reduce((s,x)=>s+x[field],0);
+ return {months,income:sum("income"),expenses:sum("expenses"),balance:sum("balance"),wages:sum("wages"),minutes:sum("minutes")};
+}
+function annualHTML(){
+ const year=Number(month.slice(0,4));
+ const a=annualData(year);
+ const net=chartMode==="net";
+ const nice=n=>{
+  if(!n)return 0;
+  const unit=10**Math.floor(Math.log10(n));
+  return Math.ceil(n/unit)*unit;
+ };
+ const high=nice(Math.max(0,...a.months.map(s=>net?s.balance:Math.max(s.income,s.expenses))))||(!a.income&&!a.expenses?10000:0);
+ const low=net?-nice(Math.max(0,...a.months.map(s=>-s.balance))):0;
+ const span=high-low||10000;
+ const zero=100*(-low)/span;
+ const bar=(val,type)=>`<i class="bar ${type}" style="height:${Math.abs(val)/span*100}%;bottom:${val>=0?zero:zero+val/span*100}%"></i>`;
+ const tick=n=>n===0?"0":Math.abs(n)>=10000?`${+(n/10000).toFixed(2)}万`:fmt.format(n);
+ const label=s=>`${monthLabel(s.m)}　収入 ${yen(s.income)} ・ 支出 ${yen(s.expenses)} ・ 収支 ${yen(s.balance)}`;
+ return `<section class="panel year-panel">
+ <div class="panel-head"><div class="month-nav"><button data-year="-1" class="icon-btn" aria-label="前年"${year<=1000?" disabled":""}>${icon("prev")}</button>
+ <h2>${year}年</h2><button data-year="1" class="icon-btn" aria-label="翌年"${year>=9999?" disabled":""}>${icon("next")}</button></div>
+ <div class="filters">${[["flow","収入と支出"],["net","月の収支"]].map(([v,l])=>`<button data-chart="${v}" class="${chartMode===v?"active":""}" aria-pressed="${chartMode===v}">${l}</button>`).join("")}</div></div>
+ <div class="annual-totals">${[["年間収入","income","pos"],["年間支出","expenses","neg"],["年間収支","balance",a.balance<0?"neg":""]].map(([label,key,cls])=>`<div><small>${label}</small><b class="${cls}">${yen(a[key])}</b></div>`).join("")}</div>
+ <div class="legend"><span><i class="leg-shift"></i>${net?"黒字":"収入"}</span><span><i class="leg-expense"></i>${net?"赤字":"支出"}</span><small>給与は${plans().pay?.byPay?"給料日":"勤務日"}で集計（予定を含む）</small></div>
+ <div class="plot" aria-label="${year}年の月別グラフ">
+ ${[0,25,50,75,100].map(n=>`<span class="tick" style="bottom:${n}%"><em>${tick(low+span*n/100)}</em></span>`).join("")}
+ <span class="baseline" style="bottom:${zero}%"></span>
+ ${a.months.map((s,i)=>`<button data-jump="${s.m}" title="${label(s)}" aria-label="${label(s)}の明細">${net?bar(s.balance,s.balance<0?"out":"in"):bar(s.income,"in")+bar(s.expenses,"out")}<span>${i+1}月</span></button>`).join("")}</div>
+ <div class="table-scroll"><table class="annual-table"><thead><tr><th>月</th><th>収入</th><th>支出</th><th>収支</th></tr></thead>
+ <tbody>${a.months.map((s,i)=>`<tr class="${month===s.m?"chosen":""}"><th><button data-jump="${s.m}">${i+1}月</button></th>
+ <td>${yen(s.income)}</td><td>${yen(s.expenses)}</td><td class="${s.balance<0?"neg":"pos"}">${yen(s.balance)}</td></tr>`).join("")}</tbody></table></div></section>`;
+}
+
+
+function parseReceipt(text){
+ const normalized=text.normalize("NFKC").replace(/[￥\\]/g,"¥");
+ const lines=normalized.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+ const dateMatch=normalized.match(/(20\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})\s*日?/);
+ let date="";
+ if(dateMatch){
+  const candidate=[dateMatch[1],dateMatch[2].padStart(2,"0"),dateMatch[3].padStart(2,"0")].join("-");
+  if(dateKey(parseDate(candidate))===candidate)date=candidate;
+ }
+ const options=[];
+ for(const [index,raw] of lines.entries()){
+  const line=raw.replace(/\s+/g,"").replace(/[,，、](?=\d{3}(?:\D|$))/g,",").replace(/\(税込(?:み)?\)/g,"");
+  if(/小計|対象|内税|税額|消費税|預[かり]|お釣|釣銭|つり|残高|ポイント|tel|電話|レジ番号|現金預|subtotal|change|tendered|^税率/i.test(line))continue;
+  const total=/合計|合訃|総額|お支払|支払額|請求額|税込計|買上計|ご利用金額|^計[¥:0-9]|total/i.test(line);
+  const amountLine=total && !/\d/.test(line) ? (lines[index+1]||"").replace(/\s+/g,"") : line;
+  const price=amountLine.match(/(?:^|[^\d.,])(\d{1,3}(?:,\d{3})+|\d{1,9})(?:円|[-※*税込]){0,4}$/);
+  if(!price || (!total && !/[¥円]/.test(line)))continue;
+  const value=Number(price[1].replaceAll(",",""));
+  if(!moneyOK(value))continue;
+  options.push({value,rank:total?3:/現金|クレジット|カード/.test(line)?2:1,index});
+ }
+ options.sort((a,b)=>b.rank-a.rank || b.index-a.index);
+ const choices=[...new Set(options.map(o=>o.value))].slice(0,6);
+ return {date,choices,amount:options[0]?.rank>=2?choices[0]:null};
+}
+function receiptFields(){
+ return `<div class="scanner full">
+ <button type="button" class="btn outline" data-action="choose-receipt">${icon("scan")} レシートの写真を選ぶ</button>
+ <input id="receipt-file" type="file" accept="image/*" hidden>
+ <p class="help" id="scan-status" role="status">日付と合計を端末内で読み取ります。初回は認識用データをダウンロードします。</p>
+ <canvas id="receipt-preview" hidden></canvas>
+ <details id="scan-details"><summary>読み取った文字を確認・貼り付け</summary>
+ <textarea rows="4" id="scan-text" maxlength="12000" aria-label="レシートの文字" placeholder="2026年12月14日&#10;合計　￥1,280"></textarea>
+ <button class="tiny-btn" type="button" data-action="parse-receipt">日付と合計を反映</button></details>
+ <div id="scan-options"></div></div>`;
+}
+function fillReceipt(text){
+ const form=$("#entry-form");
+ const result=parseReceipt(text);
+ const matched=[];
+ if(result.date){
+  form.elements.namedItem("date").value=result.date;
+  matched.push("日付");
+ }
+ if(result.amount){
+  form.elements.namedItem("amount").value=result.amount;
+  matched.push("金額");
+ }
+ $("#scan-status").textContent=(matched.length?matched.join("・")+"を入力しました。":"日付や合計を特定できませんでした。")+
+  "写真と照らし合わせ、日付・金額・カテゴリーを確認して保存してください。";
+ $("#scan-options").innerHTML=result.choices.length?`<small>金額候補</small>`+result.choices.map(n=>`<button type="button" class="tiny-btn" data-amount="${n}">${yen(n)}</button>`).join(""):"";
+}
+let scanJob=null;
+function endScan(){
+ if(!scanJob)return;
+ const old=scanJob;scanJob=null;
+ old.worker?.terminate();
+ clearTimeout(old.timer);
+ old.cancel(new Error("cancelled"));
+}
+function loadReader(){
+ if(window.Tesseract)return Promise.resolve(window.Tesseract);
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js";
+  script.crossOrigin="anonymous";
+  script.integrity="sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM";
+  script.onload=()=>resolve(window.Tesseract);
+  script.onerror=reject;
+  document.head.appendChild(script);
+ });
+}
+async function runScan(file){
+ endScan();
+ if(!file)return;
+ const form=$("#entry-form"),submit=$('[type="submit"]',form);
+ const status=$("#scan-status"),canvas=$("#receipt-preview");
+ canvas.hidden=true;
+ $("#scan-options").replaceChildren();
+ $("#scan-text").value="";
+ if(form.dataset.receiptAmount===form.elements.namedItem("amount").value)form.elements.namedItem("amount").value="";
+ if(file.size>25*1024*1024){
+  status.textContent="25MB以下の画像を選択してください。";return;
+ }
+ const job={};
+ scanJob=job;
+ const cancelled=new Promise((_,reject)=>{job.cancel=reject;});
+ const current=()=>scanJob===job && form.isConnected && dialog.open;
+ const task=async ()=>{
+  const src=URL.createObjectURL(file);
+  try{
+   const img=new Image();
+   img.src=src;
+   await img.decode();
+   if(!current())return;
+   const scale=Math.min(2,1580/img.naturalWidth,2800/img.naturalHeight);
+   canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+   canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+   const ctx=canvas.getContext("2d");
+   ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   canvas.hidden=false;
+  }finally{URL.revokeObjectURL(src);}
+  status.textContent="日本語の読み取りを準備中…";
+  const api=await loadReader();
+  if(!current())return;
+  const worker=await api.createWorker("jpn+eng",1,{
+   logger:m=>{
+    if(current()&&m.status==="recognizing text")status.textContent=`レシートを読み取り中… ${Math.round(m.progress*100)}%`;
+   },
+   errorHandler:error=>job.cancel(error)
+  });
+  if(!current()){worker.terminate();return;}
+  job.worker=worker;
+  const result=await worker.recognize(canvas);
+  if(!current())return;
+  const text=result.data.text.slice(0,12000);
+  $("#scan-text").value=text;
+  fillReceipt(text);
+  form.dataset.receiptAmount=form.elements.namedItem("amount").value;
+ };
+ submit.disabled=true;
+ status.textContent="写真を開いています…";
+ job.timer=setTimeout(()=>job.cancel(new Error("timeout")),90000);
+ try{
+  await Promise.race([task(),cancelled]);
+ }catch{
+  if(current())status.textContent="写真を読み取れませんでした。通信や画像形式を確認して再選択するか、文字の貼り付け・手入力をお使いください。";
+ }finally{
+  if(scanJob===job){
+   clearTimeout(job.timer);job.worker?.terminate();scanJob=null;
+   submit.disabled=false;
+  }
+ }
+}
+
+
+Object.assign(iconPaths,{
+ chart:'<path d="M3 3v18h18M7 16v-5m5 5V5m5 11V8"/>',
+ settings:'<path d="M4 7h8m4 0h4M4 17h3m4 0h9"/><circle cx="14" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/>',
+ scan:'<path d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4M3 12h18M9 8h6M9 16h5"/>',
+ repeat:'<path d="M4 10V8a3 3 0 0 1 3-3h12l-3-3m3 3-3 3M20 14v2a3 3 0 0 1-3 3H5l3 3m-3-3 3-3"/>',
+ goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ budget:'<path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6m-6 4h6"/>',
+ batch:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18M8 15l3 3 5-5"/>'
+});
+function primaryTools(){
+ if(!["calendar","records","presets"].includes(view)||demo||sync.booting||(sync.user&&!sync.ready))return "";
+ return `<button type="button" data-action="batch" class="btn outline">${icon("batch")}シフト一括登録</button>`+
+ (view!=="presets"?`<button type="button" data-action="receipt" class="btn outline">${icon("scan")}レシート</button>`:"");
+}
+function jumpToEntry(id){
+ if(id.startsWith("fixed:")){
+  const [key,m]=id.split("@");
+  if(demo){
+   const row=fixedRows(m).find(r=>r.id===id);
+   if(row)readonlyDetail(row);
+  }else openPlan(key,m);
+ }else if(id.startsWith("pay@"))showPay(id.slice(4));
+ else openEntry(null,null,id);
+}
+function handleV2(button){
+ const d=button.dataset;
+ if(d.action==="batch"){openBatch();return;}
+ if(d.action==="receipt"){openEntry("expense",defaultDate());return;}
+ if(d.action==="choose-receipt"){$("#receipt-file").click();return;}
+ if(d.action==="parse-receipt"){fillReceipt($("#scan-text").value);return;}
+ if(d.amount){$('#entry-form [name="amount"]').value=d.amount;return;}
+ if(d.action==="remove-plan"){void savePlan(true);return;}
+ if(d.plan){openPlan(d.plan);return;}
+ if(d.occurrence){jumpToEntry(d.occurrence);return;}
+ if(d.pay){showPay(d.pay);return;}
+ if(d.jump){
+  month=d.jump;filter="all";changeView("records");return;
+ }
+ if(d.year){
+  const y=Number(month.slice(0,4))+Number(d.year);
+  if(y>=1000 && y<=9999){month=y+month.slice(4);render();}
+  return;
+ }
+ if(d.chart){chartMode=d.chart;render();return;}
+ if(formState?.mode!=="batch")return;
+ if(d.pick){
+  const dates=formState.selected;
+  if(dates.has(d.pick))dates.delete(d.pick);
+  else dates.add(d.pick);
+  drawPicker();
+  $(`[data-pick="${d.pick}"]`)?.focus({preventScroll:true});
+ }else if(d.pickMonth){
+  formState.month=shiftMonth(formState.month,Number(d.pickMonth));drawPicker();
+ }else if(d.action==="clear-picks"){
+  formState.selected.clear();drawPicker();
+ }
+}
+document.addEventListener("change",event=>{
+ const field=event.target;
+ if(field.id==="receipt-file"){
+  const file=field.files[0];
+  field.value="";
+  if(file)void runScan(file);
+ }
+ if(field.closest("#plan-form") && formState?.key==="pay")updatePayPreview();
+});
+document.addEventListener("submit",event=>{
+ if(event.target.id==="plan-form"){
+  event.preventDefault();
+  void savePlan();
+ }
+});
+dialog.addEventListener("close",()=>{
+ endScan();
+ $("#dialog-content").replaceChildren();
+});
+
 function setView(name){
- view=["calendar","records","presets"].includes(name)?name:"calendar";
+ view=["calendar","records","presets","finance","annual"].includes(name)?name:"calendar";
  refreshView();
 }
 function changeView(name){if(location.hash==="#"+name)setView(name);else location.hash=name;}
@@ -902,11 +1672,12 @@ const actionsMap={
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  const d=b.dataset;
+ handleV2(b);
  if(d.action && actionsMap[d.action]){actionsMap[d.action]();return;}
  if(d.view){changeView(d.view);return;}
  if(d.date){dayDetails(d.date);return;}
  if(d.new){openEntry(d.new,d.on);return;}
- if(d.entry){openEntry(null,null,d.entry);return;}
+ if(d.entry){jumpToEntry(d.entry);return;}
  if(d.preset!==undefined){openPreset(Number(d.preset));return;}
  if(d.filter){filter=d.filter;render();return;}
  if(d.kind && d.kind!==formState.type){
@@ -924,7 +1695,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{
  if(e.target.name==="pattern")applyPattern(e.target.value);
- if(e.target.name==="category"){
+ if(e.target.name==="category" && e.target.closest("#entry-form")){
   const custom=e.target.value==="__custom__";$("#new-category").hidden=!custom;$('[name="custom"]').required=custom;if(custom)$('[name="custom"]').focus();
  }
 });
